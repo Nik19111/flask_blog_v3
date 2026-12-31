@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Путь в программирование</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Путь в программирование</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Главная</a>
+            <a href="{{ url_for('add_note') }}">Добавить запись</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Дневник программиста</h2>
+            {% if notes %}
+                {% for note in notes %}
+                <article class="note">
+                    <h3>{{ note.title }}</h3>
+                    <p>{{ note.text }}</p>
+                </article>
+                {% endfor %}
+            {% else %}
+                <p class="empty">Записей пока нет. Добавьте первую!</p>
+            {% endif %}
+        </section>
+
+        <section>
+            <h2>Мои темы и прогресс</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Тема</th>
+                        <th>Время</th>
+                        <th>Прогресс</th>
+                        <th>Комментарий</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Основы Python</td>
+                        <td>2 недели</td>
+                        <td>90%</td>
+                        <td>Синтаксис, функции, списки</td>
+                    </tr>
+                    <tr>
+                        <td>Стилизация и CSS</td>
+                        <td>1 неделя</td>
+                        <td>70%</td>
+                        <td>Селекторы, цвета, flexbox</td>
+                    </tr>
+                    <tr>
+                        <td>HTML-разметка</td>
+                        <td>3 дня</td>
+                        <td>50%</td>
+                        <td>Учу разметку и формы</td>
+                    </tr>
+                    <tr>
+                        <td>Базы данных в Flask</td>
+                        <td>5 дней</td>
+                        <td>40%</td>
+                        <td>Учу SQLAlchemy и миграции</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Путь в программирование. Мой учебный блог.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "index.html" %}
+
+{% block content %}
+<section>
+    <h2>Добавить запись</h2>
+    <form method="POST" action="{{ url_for('add_note') }}" class="note-form">
+        <label for="title">Заголовок записи</label>
+        <input type="text" id="title" name="title" placeholder="Например: Первый день с базами данных" required>
+
+        <label for="text">Текст записи</label>
+        <textarea id="text" name="text" rows="6" placeholder="Что нового вы узнали?" required></textarea>
+
+        <button type="submit" class="btn">Добавить запись</button>
+    </form>
+</section>
+{% endblock %}
